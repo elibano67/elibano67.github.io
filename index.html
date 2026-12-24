@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قصه‌جون | هر کودک، قهرمان یک قصه</title>
+<style>
+:root{--pink:#efb8c8;--cream:#f8f0e5;--lilac:#c9b9e8;--ink:#51445f;--muted:#806e91}
+*{box-sizing:border-box}body{margin:0;background:#fffaf7;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:var(--cream);padding:18px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:1.45rem;font-weight:bold}.tag{color:var(--muted);font-size:.9rem}
+main{max-width:1000px;margin:auto;padding:26px 18px}.hero{background:linear-gradient(130deg,var(--cream),#f8e6ed);border-radius:28px;padding:34px 24px;text-align:center}
+h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:0 0 8px}.hero p{max-width:650px;margin:8px auto 20px}
+button,.btn{border:0;border-radius:14px;padding:12px 20px;background:var(--pink);color:var(--ink);font-weight:bold;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:var(--lilac)}.panel{background:white;border:1px solid #eee3ed;border-radius:22px;padding:22px;margin-top:22px;box-shadow:0 8px 28px #51445f0c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:bold;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #dfd3e2;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:90px}small,.hint{color:var(--muted)}.preview{display:none;background:var(--cream);border-radius:18px;padding:20px;margin-top:18px}
+#photoPreview{max-width:150px;max-height:150px;object-fit:cover;border-radius:16px;display:none;margin:10px auto}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media print{header,.hero,.panel.form,footer,.actions{display:none!important}body{background:white}.preview{display:block!important;border:0}.preview article{page-break-after:always;min-height:90vh;padding:15vh 8vw}}
+</style></head>
+<body>
+<header><div><div class="brand">قصه‌جون ♡</div><div class="tag">با عشق، برای قهرمان کوچولوی تو</div></div><span>قصه‌هایی که از عشق ساخته می‌شوند</span></header>
+<main>
+<section class="hero"><h1>قهرمان قصه، فرزند شماست!</h1><p>نام و ماجرای کوچولوت را وارد کن و یک پیش‌نمایش داستان اختصاصی بساز. این نسخه آزمایشی است و اطلاعات فقط در همین مرورگر پردازش می‌شود.</p><a class="btn" href="#builder">ساخت قصه من</a></section>
+<section class="panel form" id="builder"><h2>ساخت قصه اختصاصی</h2>
+<div class="grid">
+<div><label for="child">نام کودک</label><input id="child" maxlength="30" placeholder="مثلاً آوا"></div>
+<div><label for="age">سن کودک</label><select id="age"><option>۳ تا ۵ سال</option><option>۶ تا ۸ سال</option><option>۹ تا ۱۲ سال</option></select></div>
+<div><label for="theme">موضوع قصه</label><select id="theme"><option value="جنگل جادویی">جنگل جادویی</option><option value="دوستی و مهربانی">دوستی و مهربانی</option><option value="ماجرای تولد">ماجرای تولد</option><option value="شجاعت و اعتمادبه‌نفس">شجاعت و اعتمادبه‌نفس</option><option value="سفر به ستاره‌ها">سفر به ستاره‌ها</option></select></div>
+<div><label for="photo">عکس کودک (اختیاری)</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" alt="پیش‌نمایش عکس کودک"></div>
+</div>
+<label for="details">چند ویژگی یا علاقه کودک (اختیاری)</label><textarea id="details" maxlength="250" placeholder="مثلاً عاشق گربه‌ها و رنگ بنفش است..."></textarea>
+<p class="hint">برای حفظ حریم خصوصی، در این نسخه عکس یا اطلاعات به سرور ارسال نمی‌شود. از عکس واقعی کودک در دستگاه عمومی استفاده نکنید.</p>
+<button id="make">ساخت پیش‌نمایش قصه</button>
+</section>
+<section class="preview" id="result"><article><h2 id="storyTitle"></h2><p id="storyText"></p><p id="storyEnd"></p></article><div class="actions"><button class="secondary" onclick="window.print()">چاپ / ذخیره به PDF</button></div></section>
+<section class="panel"><h2>چطور سفارش نهایی می‌شود؟</h2><p>در نسخه کامل، پس از بازبینی پیش‌نمایش، می‌توانید PDF، کتاب چاپی یا هر دو را انتخاب کنید. پرداخت آنلاین و ثبت سفارش هنوز به این نمونه متصل نشده‌اند.</p></section>
+</main><footer>قصه‌جون ♡ هر کودک، قهرمان یک قصه است.</footer>
+<script>
+const $=id=>document.getElementById(id);
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('photoPreview').src=u;$('photoPreview').style.display='block'});
+$('make').addEventListener('click',()=>{
+ const n=$('child').value.trim(); if(!n){alert('لطفاً نام کودک را وارد کن.');return}
+ const t=$('theme').value, d=$('details').value.trim();
+ $('storyTitle').textContent='ماجرای '+n+' و '+t;
+ $('storyText').textContent='یکی بود، یکی نبود. در روزی پر از نور و لبخند، '+n+' کوچولو تصمیم گرفت راهی یک ماجرای تازه شود. در مسیر '+t+'، او با قلب مهربان و ذهن کنجکاوش به دوستان تازه کمک کرد و فهمید که هر قدم کوچک می‌تواند دنیا را زیباتر کند. '+(d?'همه می‌دانستند که '+d+'؛ و همین ویژگی ویژه، ماجرا را شیرین‌تر کرد.':'');
+ $('storyEnd').textContent='وقتی ماجرا به پایان رسید، '+n+' فهمید قهرمان واقعی کسی است که با مهربانی، شجاعت و امید پیش می‌رود. و این‌گونه یک روز زیبا به خاطره‌ای دوست‌داشتنی تبدیل شد. پایان قصه ♡';
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+});
+</script></body></html>
