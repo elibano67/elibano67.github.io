@@ -2,50 +2,80 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قصه‌جون | هر کودک، قهرمان یک قصه</title>
+<meta name="theme-color" content="#f8f0e5">
+<title>قصه‌جون ♡ | با عشق، برای قهرمان کوچولوی تو</title>
 <style>
 :root{--pink:#efb8c8;--cream:#f8f0e5;--lilac:#c9b9e8;--ink:#51445f;--muted:#806e91}
-*{box-sizing:border-box}body{margin:0;background:#fffaf7;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-header{background:var(--cream);padding:18px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:1.45rem;font-weight:bold}.tag{color:var(--muted);font-size:.9rem}
-main{max-width:1000px;margin:auto;padding:26px 18px}.hero{background:linear-gradient(130deg,var(--cream),#f8e6ed);border-radius:28px;padding:34px 24px;text-align:center}
-h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:0 0 8px}.hero p{max-width:650px;margin:8px auto 20px}
-button,.btn{border:0;border-radius:14px;padding:12px 20px;background:var(--pink);color:var(--ink);font-weight:bold;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
-button.secondary{background:var(--lilac)}.panel{background:white;border:1px solid #eee3ed;border-radius:22px;padding:22px;margin-top:22px;box-shadow:0 8px 28px #51445f0c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-label{display:block;font-weight:bold;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #dfd3e2;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
-textarea{min-height:90px}small,.hint{color:var(--muted)}.preview{display:none;background:var(--cream);border-radius:18px;padding:20px;margin-top:18px}
-#photoPreview{max-width:150px;max-height:150px;object-fit:cover;border-radius:16px;display:none;margin:10px auto}
-footer{text-align:center;padding:25px;color:var(--muted)}
-@media print{header,.hero,.panel.form,footer,.actions{display:none!important}body{background:white}.preview{display:block!important;border:0}.preview article{page-break-after:always;min-height:90vh;padding:15vh 8vw}}
+*{box-sizing:border-box}body{margin:0;background:#fffaf6;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:2}
+header,footer{background:var(--cream);padding:18px 5%;text-align:center}
+.brand{font-size:1.5rem;font-weight:bold}.tag{color:var(--muted);font-size:.9rem}
+main{max-width:900px;margin:auto;padding:24px 5%}.hero,.panel,.page{background:white;border:1px solid #eee2e5;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 8px 25px #51445f0d}
+.hero{text-align:center;background:linear-gradient(135deg,#fffaf6,var(--cream))}
+h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.6}.hero .emoji{font-size:3.5rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:5px}.wide{grid-column:1/-1}
+label{font-weight:bold}input,select,textarea{font:inherit;border:1px solid #d9cddd;border-radius:12px;padding:11px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:90px}.btn{border:0;border-radius:14px;background:var(--ink);color:white;padding:12px 20px;font:inherit;cursor:pointer}.btn.alt{background:var(--pink);color:var(--ink)}
+#result{display:none}.book{background:#fff;border:7px double var(--lilac);border-radius:14px;padding:24px;margin:14px 0;text-align:center;min-height:220px;break-after:page}
+.book h2{color:var(--ink)}.story{white-space:pre-line;text-align:right;font-size:1.05rem}
+.note{background:#fff4e8;border:1px solid #f0d5b9;border-radius:12px;padding:12px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+@media(max-width:650px){form{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media print{header,.hero,.panel,.note,.actions,footer{display:none!important}main{padding:0}.book{box-shadow:none;border:6px double var(--lilac);margin:0 0 12px}}
 </style></head>
 <body>
-<header><div><div class="brand">قصه‌جون ♡</div><div class="tag">با عشق، برای قهرمان کوچولوی تو</div></div><span>قصه‌هایی که از عشق ساخته می‌شوند</span></header>
+<header><div class="brand">قصه‌جون ♡</div><div class="tag">با عشق، برای قهرمان کوچولوی تو</div></header>
 <main>
-<section class="hero"><h1>قهرمان قصه، فرزند شماست!</h1><p>نام و ماجرای کوچولوت را وارد کن و یک پیش‌نمایش داستان اختصاصی بساز. این نسخه آزمایشی است و اطلاعات فقط در همین مرورگر پردازش می‌شود.</p><a class="btn" href="#builder">ساخت قصه من</a></section>
-<section class="panel form" id="builder"><h2>ساخت قصه اختصاصی</h2>
-<div class="grid">
-<div><label for="child">نام کودک</label><input id="child" maxlength="30" placeholder="مثلاً آوا"></div>
-<div><label for="age">سن کودک</label><select id="age"><option>۳ تا ۵ سال</option><option>۶ تا ۸ سال</option><option>۹ تا ۱۲ سال</option></select></div>
-<div><label for="theme">موضوع قصه</label><select id="theme"><option value="جنگل جادویی">جنگل جادویی</option><option value="دوستی و مهربانی">دوستی و مهربانی</option><option value="ماجرای تولد">ماجرای تولد</option><option value="شجاعت و اعتمادبه‌نفس">شجاعت و اعتمادبه‌نفس</option><option value="سفر به ستاره‌ها">سفر به ستاره‌ها</option></select></div>
-<div><label for="photo">عکس کودک (اختیاری)</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" alt="پیش‌نمایش عکس کودک"></div>
-</div>
-<label for="details">چند ویژگی یا علاقه کودک (اختیاری)</label><textarea id="details" maxlength="250" placeholder="مثلاً عاشق گربه‌ها و رنگ بنفش است..."></textarea>
-<p class="hint">برای حفظ حریم خصوصی، در این نسخه عکس یا اطلاعات به سرور ارسال نمی‌شود. از عکس واقعی کودک در دستگاه عمومی استفاده نکنید.</p>
-<button id="make">ساخت پیش‌نمایش قصه</button>
-</section>
-<section class="preview" id="result"><article><h2 id="storyTitle"></h2><p id="storyText"></p><p id="storyEnd"></p></article><div class="actions"><button class="secondary" onclick="window.print()">چاپ / ذخیره به PDF</button></div></section>
-<section class="panel"><h2>چطور سفارش نهایی می‌شود؟</h2><p>در نسخه کامل، پس از بازبینی پیش‌نمایش، می‌توانید PDF، کتاب چاپی یا هر دو را انتخاب کنید. پرداخت آنلاین و ثبت سفارش هنوز به این نمونه متصل نشده‌اند.</p></section>
-</main><footer>قصه‌جون ♡ هر کودک، قهرمان یک قصه است.</footer>
+<section class="hero"><div class="emoji">📖✨🌙</div><h1>هر کودک، قهرمان یک قصه است</h1><p>نام و علاقه‌های کوچولوت را وارد کن تا یک قصه‌ی ویژه برایش بسازیم.</p></section>
+<section class="panel">
+<h2>قهرمان قصه‌ات را معرفی کن</h2>
+<p class="tag">این نسخه آزمایشی است؛ اطلاعات و عکس کودک فقط در همین مرورگر پردازش می‌شود و به سرور فرستاده نمی‌شود.</p>
+<form id="form">
+<div class="field"><label for="name">نام کودک</label><input id="name" maxlength="30" required placeholder="مثلاً آوا"></div>
+<div class="field"><label for="age">سن کودک</label><select id="age"><option value="3">۳ سال</option><option value="4">۴ سال</option><option value="5">۵ سال</option><option value="6" selected>۶ سال</option><option value="7">۷ سال</option><option value="8">۸ سال</option><option value="9">۹ سال</option><option value="10">۱۰ سال</option></select></div>
+<div class="field"><label for="topic">موضوع قصه</label><select id="topic"><option value="friend">دوستی و مهربانی</option><option value="magic">ماجراجویی جادویی</option><option value="brave">شجاعت و اعتمادبه‌نفس</option><option value="nature">طبیعت و حیوانات</option><option value="birthday">جشن تولد</option></select></div>
+<div class="field"><label for="likes">علاقه‌های کودک</label><input id="likes" maxlength="80" placeholder="مثلاً دایناسور، نقاشی، ستاره"></div>
+<div class="field wide"><label for="extra">جزئیات دلخواه (اختیاری)</label><textarea id="extra" maxlength="250" placeholder="مثلاً دوست دارد با یک اژدهای مهربان دوست شود."></textarea></div>
+<div class="field wide"><label for="photo">عکس کودک (اختیاری، فقط برای پیش‌نمایش)</label><input id="photo" type="file" accept="image/*"></div>
+<div class="field wide"><button class="btn" type="submit">ساخت قصه اختصاصی</button></div>
+</form></section>
+<section id="result">
+<h2>کتاب قصه‌ی تو آماده است 🌷</h2>
+<div class="book"><div style="font-size:3rem">🌟 📚 🌟</div><h2 id="title"></h2><p>یک قصه‌ی دوست‌داشتنی برای قهرمان کوچولوی ما</p><img id="pic" alt="" style="display:none;max-width:130px;max-height:130px;border-radius:16px"></div>
+<div class="book"><h2>فصل اول: یک شروع شگفت‌انگیز</h2><p class="story" id="p1"></p></div>
+<div class="book"><h2>فصل دوم: راز ماجرا</h2><p class="story" id="p2"></p></div>
+<div class="book"><h2>فصل سوم: قهرمان مهربان</h2><p class="story" id="p3"></p></div>
+<div class="book"><h2>پایان شیرین</h2><p class="story" id="p4"></p></div>
+<div class="note">توجه: این نسخه یک موتور داستان‌سازی آزمایشی با الگوهای متنوع است و هنوز به هوش مصنوعی آنلاین متصل نیست. برای استفاده تجاری، باید سرویس تولید هوشمند، کنترل محتوای مناسب کودک و زیرساخت امن سفارش‌ها اضافه شود.</div>
+<div class="actions"><button class="btn" onclick="window.print()">چاپ / ذخیره به PDF</button><button class="btn alt" onclick="document.getElementById('result').style.display='none';window.scrollTo(0,0)">ویرایش مشخصات</button></div>
+</section></main>
+<footer>قصه‌جون ♡ | هر کودک، قهرمان یک قصه است</footer>
 <script>
 const $=id=>document.getElementById(id);
-$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('photoPreview').src=u;$('photoPreview').style.display='block'});
-$('make').addEventListener('click',()=>{
- const n=$('child').value.trim(); if(!n){alert('لطفاً نام کودک را وارد کن.');return}
- const t=$('theme').value, d=$('details').value.trim();
- $('storyTitle').textContent='ماجرای '+n+' و '+t;
- $('storyText').textContent='یکی بود، یکی نبود. در روزی پر از نور و لبخند، '+n+' کوچولو تصمیم گرفت راهی یک ماجرای تازه شود. در مسیر '+t+'، او با قلب مهربان و ذهن کنجکاوش به دوستان تازه کمک کرد و فهمید که هر قدم کوچک می‌تواند دنیا را زیباتر کند. '+(d?'همه می‌دانستند که '+d+'؛ و همین ویژگی ویژه، ماجرا را شیرین‌تر کرد.':'');
- $('storyEnd').textContent='وقتی ماجرا به پایان رسید، '+n+' فهمید قهرمان واقعی کسی است که با مهربانی، شجاعت و امید پیش می‌رود. و این‌گونه یک روز زیبا به خاطره‌ای دوست‌داشتنی تبدیل شد. پایان قصه ♡';
+const tales={
+friend:[
+["در یک صبح دل‌انگیز، {n} صدای آرامی از پشت بوته‌های گل شنید. یک خرگوش کوچولو آنجا نشسته بود و دنبال دوستش می‌گشت.","{n} با مهربانی جلو رفت و گفت: «نگران نباش، با هم دنبالش می‌گردیم!» ردپاهای ریز روی خاک، آن‌ها را تا کنار برکه راهنمایی کرد.","دو دوست تازه با کمک {likes} و کمی فکر کردن، نشانه‌ای پیدا کردند. {n} فهمید وقتی با دیگران همکاری می‌کنیم، حل مشکل‌ها آسان‌تر می‌شود.","وقتی دوست گمشده پیدا شد، همه از خوشحالی خندیدند. {n} آن روز یاد گرفت یک لبخند و یک دست یاری می‌تواند آغاز یک دوستی زیبا باشد."],
+magic:[
+"یک شب، ستاره‌ای درخشان کنار پنجره‌ی {n} فرود آمد. ستاره آرام گفت: «برای پیدا کردن باغ آرزوها به یک همراه شجاع نیاز دارم!»","{n} کوله‌پشتی کوچکش را برداشت و با همراهی {likes} راهی مسیر رنگین‌کمان شد. در راه، از پل ابرها گذشت و معمای سه ستاره را حل کرد.","در باغ آرزوها، چراغ جادویی خاموش شده بود. {n} فهمید نور آن با مهربانی روشن می‌شود؛ پس آرزویی برای شادی همه‌ی کودکان کرد.","ناگهان باغ روشن شد و هزاران گل درخشیدند. ستاره گفت: «جادوی واقعی در قلب مهربان توست.» {n} با لبخند به خانه برگشت."],
+brave:[
+"امروز قرار بود {n} کار تازه‌ای را امتحان کند. کمی دلشوره داشت، اما یادش آمد قهرمان‌ها هم گاهی می‌ترسند.","{n} نفس عمیقی کشید و قدم اول را برداشت. با کمک {likes} تمرین کرد و هر بار کمی بهتر شد.","وقتی کار سخت شد، {n} به جای ناامید شدن، راه دیگری پیدا کرد و از یک دوست کمک خواست. او فهمید درخواست کمک نشانه‌ی هوشمندی است.","{n} از تلاش خودش خوشحال بود. فهمید شجاعت یعنی با وجود ترس، آرام‌آرام تلاش کنیم و به خودمان فرصت یادگیری بدهیم."],
+nature:[
+"{n} در باغی سرسبز صدای پرنده‌ای را شنید. پرنده نگران بود؛ شاخه‌ی کوچکی جلوی راه لانه‌اش افتاده بود.","{n} با دقت اطراف را نگاه کرد و با کمک {likes} راه امنی پیدا کرد تا شاخه را کنار بزند و به باغ آسیب نزند.","در مسیر، آن‌ها زباله‌ای کنار جوی آب دیدند. {n} آن را در سطل مناسب انداخت و به دوستانش یاد داد از خانه‌ی حیوانات مراقبت کنند.","پرنده شادمان آواز خواند. {n} فهمید زمین خانه‌ی همه‌ی ماست و کارهای کوچک می‌توانند طبیعت را زیباتر کنند."],
+birthday:[
+"امروز روز تولد {n} بود. خانه با بادکنک‌های رنگی و لبخندها پر شده بود و یک پاکت کوچک کنار هدیه‌ها دیده می‌شد.","داخل پاکت نقشه‌ای بود که به گنجی پنهان در خانه می‌رسید. {n} با همراهی {likes} نشانه‌ها را یکی‌یکی پیدا کرد.","گنج، جعبه‌ای پر از پیام‌های مهربانانه‌ی دوستان و خانواده بود. هر پیام یک خاطره‌ی شیرین را زنده می‌کرد.","{n} شمع‌ها را فوت کرد و آرزویی زیبا کرد: اینکه همه‌ی آدم‌ها دوستی و شادی را تجربه کنند. آن روز به‌یادماندنی‌ترین جشن شد."]
+]};
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('name').value.trim(), age=Number($('age').value), likes=$('likes').value.trim()||'ستاره‌ها و رنگ‌های شاد', extra=$('extra').value.trim(), topic=$('topic').value;
+ const pages=tales[topic];
+ const choose=(arr)=>arr[Math.floor(Math.random()*arr.length)];
+ $('title').textContent=n+' و '+({friend:'راز دوستی مهربان',magic:'باغ آرزوها',brave:'قدم‌های شجاعانه',nature:'راز باغ سبز',birthday:'جشن تولد جادویی'}[topic]);
+ const ageLine=age<=5?'جمله‌ها کوتاه و ساده‌اند تا برای کوچولوها شیرین و قابل فهم باشند.':age<=7?'در این ماجرا، فکر کردن و کمک خواستن هم به اندازه‌ی شجاعت مهم است.':'در این ماجرا، قهرمان ما با دقت، همکاری و انتخاب‌های سنجیده مسئله را حل می‌کند.';
+ const replace=t=>t.replaceAll('{n}',n).replaceAll('{likes}',likes);
+ const story=pages.map(replace);
+ story[1]+=' '+ageLine;
+ if(extra) story[2]+=' '+extra;
+ $('p1').textContent=story[0];$('p2').textContent=story[1];$('p3').textContent=story[2];$('p4').textContent=story[3];
+ const f=$('photo').files[0],pic=$('pic'); if(f&&f.type.startsWith('image/')){pic.src=URL.createObjectURL(f);pic.style.display='inline-block'}else{pic.style.display='none';pic.removeAttribute('src')}
  $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
 });
 </script></body></html>
